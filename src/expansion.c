@@ -114,7 +114,7 @@ void	ft_check_var_assign_and_expand_line(t_dat *data, char *line)
 	if (ft_all_valid_lvar(data, data->xln))
 		ft_update_local_variables(data);
 	else if (data->k)
-		ft_handle_builtin(data, line, data->k);
+		ft_handle_builtin(data, line, 0);
 	else
 		ft_handle_builtin(data, line, 0);
 	free(quote_types);
