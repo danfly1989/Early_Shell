@@ -39,13 +39,22 @@ char	*ft_expand_token(char *token, t_dat *data, int qt, size_t i)
 {
 	char	*res;
 	char	*tmp;
+	char	quote;
 
-	if (qt == 1)
-		return (ft_strdup(token));
+	(void)qt;
+	quote = 0;
 	res = ft_calloc(1, sizeof(char));
 	while (token[i])
 	{
-		if (token[i] == '$' && token[i + 1] && (ft_isalpha(token[i + 1])
+		if (!quote && (token[i] == '\'' || token[i] == '"'))
+			quote = token[i++];
+		else if (quote == token[i])
+		{
+			quote = 0;
+			i++;
+		}
+		else if (quote != '\'' && token[i] == '$' && token[i + 1]
+			&& (ft_isalpha(token[i + 1])
 				|| token[i + 1] == '_' || token[i + 1] == '?'))
 		{
 			i++;
@@ -102,7 +111,6 @@ void	ft_check_var_assign_and_expand_line(t_dat *data, char *line)
 		free(quote_types);
 		return ;
 	}
-	ft_strip_quotes_from_xln(data);
 	if (ft_all_valid_lvar(data, data->xln))
 		ft_update_local_variables(data);
 	else if (data->k)

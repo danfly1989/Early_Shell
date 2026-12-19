@@ -21,23 +21,18 @@ int	ft_count_tokens(char *str)
 	count = 0;
 	while (str[i])
 	{
-		while (str[i] == ' ')
+		while (ft_isspace(str[i]))
 			i++;
 		if (!str[i])
 			break ;
 		count++;
-		if (str[i] == '\'' || str[i] == '"')
-			i = ft_skip_quote(str, i);
-		else
-			i = ft_skip_token(str, i);
+		i = ft_skip_token(str, i);
 	}
 	return (count);
 }
 
 int	ft_get_token_end(char *str, int i)
 {
-	if (str[i] == '\'' || str[i] == '"')
-		return (ft_skip_quote(str, i));
 	return (ft_skip_token(str, i));
 }
 

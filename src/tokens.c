@@ -26,12 +26,16 @@ int	ft_skip_quote(char *str, int i)
 
 int	ft_skip_token(char *str, int i)
 {
-	while (str[i] && str[i] != ' ')
+	char	quote;
+
+	quote = 0;
+	while (str[i] && (quote || !ft_isspace(str[i])))
 	{
-		if (str[i] == '\'' || str[i] == '"')
-			i = ft_skip_quote(str, i);
-		else
-			i++;
+		if (!quote && (str[i] == '\'' || str[i] == '"'))
+			quote = str[i];
+		else if (quote == str[i])
+			quote = 0;
+		i++;
 	}
 	return (i);
 }
